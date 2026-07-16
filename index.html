@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #ffffff;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #2e1065, #3b0764);
+            background-size: 400% 400%;
+            animation: gradientBg 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animasi Background Bergerak */
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- UTILITIES (Glassmorphism) --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        section {
+            padding: 100px 20px 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #6366f1;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 10px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #6366f1;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HOME SECTION --- */
+        #home {
+            flex-direction: row;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .home-content {
+            flex: 1;
+        }
+
+        .home-content h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #94a3b8;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+
+        .home-content h1 span {
+            color: #6366f1;
+        }
+
+        .home-content p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            inline-size: max-content;
+            padding: 12px 28px;
+            background: #6366f1;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #4f46e5;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        .home-profile {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Placeholder Lingkaran Profil Estetik */
+        .profile-box {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            overflow: hidden;
+        }
+
+        .profile-box i {
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-container {
+            padding: 40px;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .about-container p {
+            margin-bottom: 20px;
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            color: #6366f1;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: #818cf8;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #6366f1;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 768px) {
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+                padding-top: 140px;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .home-content p {
+                margin: 0 auto 30px auto;
+            }
+
+            .profile-box {
+                width: 240px;
+                height: 240px;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: left 0.4s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR LAYER -->
+    <header>
+        <nav class="nav-container glass-card">
+            <a href="#home" class="logo">My<span>Porto</span></a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#projects" class="nav-link">Projek</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. HOME SECTION -->
+    <section id="home">
+        <div class="home-content">
+            <h3>Halo semua, saya</h3>
+            <h1>Kreator <span>Digital</span></h1>
+            <p>Selamat datang di ruang portofolio saya. Di sini saya membagikan hasil karya, eksperimen kode, dan perjalanan belajar saya dalam membangun antarmuka web yang interaktif.</p>
+            <a href="#projects" class="btn">Lihat Projek Saya</a>
+        </div>
+        <div class="home-profile">
+            <div class="profile-box">
+                <!-- Icon user default, bisa diganti dengan tag <img> jika sudah ada foto -->
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-container glass-card">
+            <p>Saya adalah seorang pelajar dan pengembang web pemula yang berfokus pada desain halaman depan (Front-End Development). Saya sangat menikmati proses mengubah baris kode menjadi tampilan visual yang fungsional, responsif, dan nyaman digunakan oleh pengguna.</p>
+            <p>Saat ini, saya aktif mempelajari integrasi logika antarmuka menggunakan vanilla JavaScript, eksperimen desain berbasis Glassmorphism, serta optimasi tata letak halaman agar ramah diakses baik melalui perangkat seluler maupun komputer desktop.</p>
+        </div>
+    </section>
+
+    <!-- 3. PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title">Projek Terbaru</h2>
+        <div class="project-grid">
+            
+            <!-- Card Projek 1 -->
+            <div class="project-card glass-card">
+                <div class="project-icon"><i class="fas fa-user-check"></i></div>
+                <h3>Sistem Presensi Web</h3>
+                <p>Aplikasi berbasis web untuk manajemen kehadiran siswa secara digital, dilengkapi pembagian kelas modular dan banner notifikasi dinamis.</p>
+                <a href="#" class="project-link">Detail Projek <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Card Projek 2 -->
+            <div class="project-card glass-card">
+                <div class="project-icon"><i class="fas fa-book-reader"></i></div>
+                <h3>Peminjaman Buku Digital</h3>
+                <p>Platform perpustakaan digital terintegrasi simulasi pemindaian QR Code dan kalkulasi denda keterlambatan otomatis.</p>
+                <a href="#" class="project-link">Detail Projek <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Card Projek 3 -->
+            <div class="project-card glass-card">
+                <div class="project-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Komponen UI Estetik</h3>
+                <p>Kumpulan pustaka mini berisi desain komponen web modern seperti form login transparan dan animasi latar belakang.</p>
+                <a href="#" class="project-link">Detail Projek <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Hubungi Saya</h2>
+        <div class="contact-container glass-card">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" required placeholder="Masukkan nama Anda">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="nama@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Pesan</label>
+                    <textarea id="message" rows="5" required placeholder="Tuliskan pesan Anda di sini..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER LAYER -->
+    <footer>
+        <p>&copy; 2026 Portofolio Digital. Dibuat dengan semangat belajar.</p>
+    </footer>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        // 1. Menu Navigasi Mobile (Hamburger Menu)
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            // Ganti icon menu (bars) menjadi tanda silang (x) saat aktif
+            const icon = mobileMenu.querySelector('i');
+            if(navMenu.classList.contains('active')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        });
+
+        // Tutup menu mobile ketika link navigasi diklik
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenu.querySelector('i').className = 'fas fa-bars';
+            });
+        });
+
+        // 2. Deteksi Scroll untuk Efek Link Aktif di Navbar
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // Jika posisi scroll melewati batas tengah section
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 3. Sederhana Interaksi Form Submit
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan simulasi Anda berhasil dikirim.');
+            form.reset();
+        });
+    </script>
+</body>
+  </html>
+
